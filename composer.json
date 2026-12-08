@@ -1,0 +1,40 @@
+{
+  "name": "codezone/wp-vite",
+  "description": "Load Vite-built scripts and styles in WordPress plugins and themes, from the build manifest or the Vite dev server.",
+  "type": "library",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "wordpress",
+    "vite",
+    "assets",
+    "enqueue"
+  ],
+  "authors": [
+    {
+      "name": "CodeZone",
+      "homepage": "https://codezone.io"
+    }
+  ],
+  "require": {
+    "php": ">=7.4"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "CodeZone\\WpVite\\": "src/"
+    },
+    "files": [
+      "src/functions.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "CodeZone\\WpVite\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  }
+}
