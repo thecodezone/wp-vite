@@ -3,9 +3,11 @@
  * Minimal WordPress stand-ins, so the package can be tested without WordPress.
  */
 
+// Before the autoloader, which loads src/functions.php and its ABSPATH check.
+define( 'ABSPATH', '/srv/www/' );
+
 require dirname( __DIR__ ) . '/vendor/autoload.php';
 
-define( 'ABSPATH', '/srv/www/' );
 define( 'WP_CONTENT_DIR', '/srv/www/wp-content' );
 define( 'WP_PLUGIN_DIR', '/srv/www/wp-content/plugins' );
 
@@ -36,6 +38,9 @@ function wp_script_is( $handle, $status = 'enqueued' ) {
 function add_filter( $hook, $callback, $priority = 10, $args = 1 ) {
     $GLOBALS['wp_stub']['filters'][ $hook ][] = $callback;
     return true;
+}
+function esc_html( $text ) {
+    return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
 }
 function plugins_url( $path = '' ) {
     return 'https://example.test/wp-content/plugins/' . ltrim( $path, '/' );

@@ -2,6 +2,10 @@
 
 namespace CodeZone\WpVite;
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 /**
  * Register a Vite entry point's script and styles. See Vite::register().
  *

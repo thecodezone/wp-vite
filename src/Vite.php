@@ -224,7 +224,7 @@ class Vite
             }
         }
 
-        throw new ViteException( sprintf( 'Can\'t work out the URL of %s. Pass it as the "url" option.', $dir ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; a developer-facing message.
+        throw new ViteException( esc_html( sprintf( 'Can\'t work out the URL of %s. Pass it as the "url" option.', $dir ) ) );
     }
 
     /**
