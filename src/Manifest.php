@@ -104,7 +104,7 @@ class Manifest
             }
         }
 
-        throw new ViteException( sprintf( 'No Vite manifest found in %s. Run the Vite build first.', $dir ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; a developer-facing message.
+        throw new ViteException( esc_html( sprintf( 'No Vite manifest found in %s. Run the Vite build first.', $dir ) ) );
     }
 
     /**
@@ -120,7 +120,7 @@ class Manifest
         $data = json_decode( (string) file_get_contents( $file ), true );
 
         if ( ! is_array( $data ) ) {
-            throw new ViteException( sprintf( '%s is not valid JSON.', $file ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; a developer-facing message.
+            throw new ViteException( esc_html( sprintf( '%s is not valid JSON.', $file ) ) );
         }
 
         return $data;
@@ -176,7 +176,7 @@ class Manifest
     public function entry_files( string $entry ): array
     {
         if ( ! isset( $this->chunks[ $entry ]['file'] ) ) {
-            throw new ViteException( sprintf( '"%s" is not an entry in the Vite manifest in %s.', $entry, $this->dir ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; a developer-facing message.
+            throw new ViteException( esc_html( sprintf( '"%s" is not an entry in the Vite manifest in %s.', $entry, $this->dir ) ) );
         }
 
         $css = [];
